@@ -148,3 +148,4 @@ npm start
    mv /chemin/vers/capture.png ./img.png
    ```
 3. Vérifiez le rendu instantanément dans votre éditeur ou sur GitHub !
+
