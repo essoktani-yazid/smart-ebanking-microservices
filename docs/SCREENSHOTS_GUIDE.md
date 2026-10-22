@@ -1,151 +1,261 @@
-# 📸 Guide Complet de Capture des Écrans (Projet Smart E-Banking Microservices)
+# 📸 Guide Stratégique de Capture des Écrans (16 Écrans Maîtres)
+### Projet Smart E-Banking Microservices & Spring AI
+**Auteur : ESSOKTANI Yazid — Master SDIA2**
 
-Ce guide fournit toutes les instructions pas à pas pour capturer les 34 captures d'écran attendues dans le `README.md`, avec les commandes de lancement, les URLs exactes, les requêtes à envoyer et les outils recommandés sous Linux.
+Ce guide présente la sélection optimale de **16 captures d'écran ciblées et sémantiques** conçues pour présenter le projet sous son meilleur jour (soutenance de projet, mémoire de fin d'études, portfolio GitHub professionnel).
+
+Plutôt que d'accumuler des dizaines de captures redondantes, cette sélection suit un fil conducteur architectural rigoureux en **5 modules clés**.
 
 ---
 
-## 🛠️ 1. Outils de Capture Recommandés sous Linux
+## 📁 1. Organisation des Fichiers
 
-Sous Ubuntu / Linux, vous pouvez capturer une zone précise de votre écran à l'aide de :
-1. **Raccourci natif GNOME** : `Shift + Impr Écran` (ou `Maj + PrintScreen`) pour sélectionner directement un rectangle et le copier/sauvegarder.
-2. **Utilitaire interactif** :
+Toutes les captures doivent être enregistrées dans le dossier dédié :
+```text
+docs/screenshots/
+```
+Dès qu'un fichier y est placé avec son nom prévu (ex: `01-eureka-service-registry.png`), il s'affiche automatiquement dans le `README.md`.
+
+### 🛠️ Outils Recommandés sous Linux (Ubuntu)
+1. **Raccourci natif GNOME** : `Shift + Impr Écran` (ou `Maj + PrintScreen`) pour sélectionner directement un rectangle propre à la souris.
+2. **Utilitaire en ligne de commande** :
    ```bash
    gnome-screenshot -a
    ```
-3. **Flameshot** (outil avancé d'annotation) :
+3. **Flameshot** (outil d'annotation et d'encadrement très propre) :
    ```bash
    sudo apt-get install flameshot
    flameshot gui
    ```
 
-> 💡 **Conseil d'organisation** : Enregistrez vos captures directement à la racine du projet sous les noms prévus (`img.png`, `img_1.png`, ..., `img_33.png`). Elles remplaceront automatiquement les placeholders dans le `README.md`.
+> 💡 **Conseil de cadrage** : Cadrez uniquement la zone utile (l'application ou la fenêtre Swagger). Ne capturez pas les favoris ou les onglets personnels de votre navigateur.
 
 ---
 
-## 🚀 2. Ordre de Démarrage des Microservices
+## 🚀 2. Démarrage des Microservices (Dans l'Ordre)
 
-Pour que l'écosystème fonctionne de bout en bout, démarrez les services dans l'ordre suivant dans des terminaux séparés :
+Ouvrez 6 onglets dans votre terminal et exécutez les commandes ci-dessous :
 
-### Étape 1 : Discovery Service (Eureka Server)
 ```bash
-cd discovery-service
-mvn spring-boot:run
-```
-- **Port** : `8761`
-- **Dashboard** : `http://localhost:8761`
+# Onglet 1 : Eureka Discovery Server (Port 8761)
+cd discovery-service && mvn spring-boot:run
 
----
+# Onglet 2 : Customer Service (Port 8056)
+cd customer-service && mvn spring-boot:run
 
-### Étape 2 : Customer Service
-```bash
-cd customer-service
-mvn spring-boot:run
-```
-- **Port** : `8056`
-- **Swagger UI** : `http://localhost:8056/swagger-ui/index.html`
-- **MCP Server HTTP Streamable** : `http://localhost:8056/mcp`
+# Onglet 3 : EBank Service (Port 8057)
+cd ebank-service && mvn spring-boot:run
 
----
+# Onglet 4 : Spring Cloud Gateway (Port 9999)
+cd gateway-service && mvn spring-boot:run
 
-### Étape 3 : EBank Service
-```bash
-cd ebank-service
-mvn spring-boot:run
-```
-- **Port** : `8057`
-- **Swagger UI** : `http://localhost:8057/swagger-ui/index.html`
-- **Console H2** : `http://localhost:8057/h2-console`
-- **MCP Server HTTP Streamable** : `http://localhost:8057/mcp`
-
----
-
-### Étape 4 : Gateway Service
-```bash
-cd gateway-service
-mvn spring-boot:run
-```
-- **Port** : `9999`
-- **Routes exposées** :
-  - `http://localhost:9999/customers`
-  - `http://localhost:9999/accounts`
-
----
-
-### Étape 5 : EBank Bot (Spring AI + Gemini + MCP + Discord + Telegram)
-```bash
+# Onglet 5 : EBank Bot & Outils MCP (Port 8058)
 cd ebank-bot
-# Définir vos clés d'environnement :
-export GEMINI_API_KEY="votre-cle-gemini"
-export DISCORD_TOKEN="votre-token-discord"   # optionnel si discord non utilisé
-export TELEGRAM_TOKEN="votre-token-telegram" # optionnel si telegram non utilisé
-
+export GEMINI_API_KEY="votre_cle_gemini"
+# Optionnel si vous testez Discord/Telegram :
+export DISCORD_TOKEN="votre_token_discord"
+export TELEGRAM_TOKEN="votre_token_telegram"
 mvn spring-boot:run
+
+# Onglet 6 : Frontend Angular Clean Light UI (Port 4200)
+cd angular-front && npm start
 ```
-- **Port** : `8058`
-- **Swagger UI** : `http://localhost:8058/swagger-ui/index.html`
 
 ---
 
-### Étape 6 : Frontend Angular
+## 🎯 3. Fiches Détaillées des 16 Captures Maîtresses
+
+---
+
+### Module 1 : Architecture & Discovery (Le Cœur Distribué)
+
+#### 📸 Capture 01 : `01-eureka-service-registry.png`
+* **Objectif** : Prouver la découverte dynamique et l'enregistrement de l'ensemble de l'écosystème.
+* **URL à ouvrir** : `http://localhost:8761`
+* **Action** : Ouvrez le tableau de bord Eureka.
+* **Ce qu'il faut cadrer** : La section **"Instances currently registered with Eureka"** avec les services actifs en vert : `CUSTOMER-SERVICE`, `EBANK-SERVICE`, `GATEWAY-SERVICE` et `EBANK-BOT`.
+* **Valeur démonstrative** : Démontre la mise en place d'un annuaire de services distribué sans adresses IP figées en dur.
+
+---
+
+#### 📸 Capture 02 : `02-gateway-unified-routing.png`
+* **Objectif** : Montrer le point d'entrée unique et le routage réactif sécurisé via la Gateway.
+* **URL à ouvrir** : `http://localhost:9999/customers` (ou `http://localhost:9999/accounts`)
+* **Action** : Chargez l'URL dans le navigateur ou Postman.
+* **Ce qu'il faut cadrer** : La barre d'URL montrant le port `9999` et la réponse JSON renvoyée par le service sous-jacent.
+* **Valeur démonstrative** : Démontre le rôle de reverse-proxy de Spring Cloud Gateway masquant les ports réels des microservices.
+
+---
+
+### Module 2 : Microservices Backend & Documentation OpenAPI
+
+#### 📸 Capture 03 : `03-customer-service-swagger.png`
+* **Objectif** : Présenter le contrat d'API et la persistance JPA du service client.
+* **URL à ouvrir** : `http://localhost:8056/swagger-ui/index.html`
+* **Action** : Déroulez l'opération `GET /customers`, cliquez sur **"Try it out"** puis **"Execute"**.
+* **Ce qu'il faut cadrer** : L'interface Swagger UI avec la réponse HTTP 200 affichant la liste des clients initialisés par le `CommandLineRunner` (Mohamed, Imane, Yassine).
+* **Valeur démonstrative** : Rigueur documentaire avec OpenAPI et validation de la base de données H2.
+
+---
+
+#### 📸 Capture 04 : `04-ebank-service-swagger.png`
+* **Objectif** : Présenter la gestion métier des comptes bancaires.
+* **URL à ouvrir** : `http://localhost:8057/swagger-ui/index.html`
+* **Action** : Déroulez `GET /accounts` > **Try it out** > **Execute**.
+* **Ce qu'il faut cadrer** : La liste JSON des comptes avec leurs soldes, types (`CURRENT-ACCOUNT` / `SAVING-ACCOUNT`) et identifiants.
+* **Valeur démonstrative** : Gestion de modèles financiers polymorphes et découpage de domaine DDD.
+
+---
+
+### Module 3 : Inter-Communication Feign & Tolérance aux Pannes
+
+#### 📸 Capture 05 : `05-openfeign-customer-aggregation.png`
+* **Objectif** : Démontrer l'agrégation de données inter-services sans couplage fort via Spring Cloud OpenFeign.
+* **URL à ouvrir** : `http://localhost:8057/accounts/{id}` (remplacez `{id}` par un UUID existant)
+* **Action** : Exécutez la requête dans Swagger ou le navigateur.
+* **Ce qu'il faut cadrer** : L'objet JSON `BankAccount` retourné contenant le champ imbriqué `customer` complet (nom, email) récupéré dynamiquement depuis `customer-service`.
+* **Valeur démonstrative** : Maîtrise des clients HTTP déclaratifs en environnement distribué.
+
+---
+
+#### 📸 Capture 06 : `06-resilience4j-circuit-breaker.png`
+* **Objectif** : **La capture la plus impressionnante techniquement** : prouver la résilience de l'application en cas de panne critique.
+* **Action à réaliser** :
+  1. Arrêtez le terminal de **Customer-Service** (`Ctrl + C`).
+  2. Relancez la requête précédente `http://localhost:8057/accounts/{id}`.
+* **Ce qu'il faut cadrer** : La réponse JSON qui continue de renvoyer le compte, mais avec le client de secours Fallback : `"name": "Default Customer"`, `"email": "default@email.com"`.
+* **Valeur démonstrative** : Preuve formelle de la mise en œuvre du pattern Circuit Breaker (Resilience4j) garantissant le fonctionnement continu de l'application.
+
+---
+
+### Module 4 : Intelligence Artificielle & Protocole MCP
+
+#### 📸 Capture 07 : `07-spring-ai-mcp-tools.png`
+* **Objectif** : Montrer l'agent IA exécutant de façon autonome un outil MCP exposé par les microservices.
+* **URL / Commande** : Dans le navigateur ou Postman :
+  `http://localhost:8058/chat?query=Donne moi la liste des comptes bancaires`
+* **Action** : Envoyez la requête à l'agent.
+* **Ce qu'il faut cadrer** : La réponse générée par l'agent IA (Google Gemini 3.5) qui a automatiquement déclenché l'outil MCP `getAllBankAccounts` et synthétisé la liste des comptes.
+* **Valeur démonstrative** : Maîtrise des architectures d'agents autonomes et du protocole d'avenir MCP (Model Context Protocol).
+
+---
+
+#### 📸 Capture 08 : `08-spring-ai-guardrail-refusal.png`
+* **Objectif** : Démontrer la sécurité et le respect des règles métier imposées à l'agent conversationnel.
+* **URL / Commande** :
+  `http://localhost:8058/chat?query=Quelle est la capitale de l'Australie ?`
+* **Action** : Posez une question délibérément hors sujet.
+* **Ce qu'il faut cadrer** : La réponse polie de l'agent expliquant qu'il est exclusivement dédié aux opérations bancaires et refuse de traiter la question hors contexte.
+* **Valeur démonstrative** : Application rigoureuse de prompt engineering, de confinement contextuel et de sécurité des LLMs en entreprise.
+
+---
+
+#### 📸 Capture 09 : `09-telegram-bot-banking.png`
+* **Objectif** : Démontrer l'approche omnicanale avec l'assistant déployé sur Telegram.
+* **Action** : Ouvrez Telegram, lancez une conversation avec votre bot (`@EbankBotarm`) et posez une question sur vos comptes.
+* **Ce qu'il faut cadrer** : La bulle de message Telegram avec la réponse instantanée du bot bancaire.
+* **Valeur démonstrative** : Capacité d'intégrer des services backend avec des messageries mobiles grand public.
+
+---
+
+#### 📸 Capture 10 : `10-discord-bot-banking.png`
+* **Objectif** : Présenter l'intégration communautaire de l'assistant sur Discord.
+* **Action** : Dans un salon Discord où le bot est connecté, envoyez une commande ou mentionnez-le.
+* **Ce qu'il faut cadrer** : Le salon Discord montrant la question et la réponse de l'agent.
+* **Valeur démonstrative** : Architecture multi-plateformes et écoute réactive d'événements.
+
+---
+
+### Module 5 : Frontend Clean Light UI (Angular 19)
+
+#### 📸 Capture 11 : `11-angular-dashboard-bento-grid.png`
+* **Objectif** : **La vitrine principale du projet** : présenter l'interface utilisateur moderne *Clean Light UI*.
+* **URL à ouvrir** : `http://localhost:4200`
+* **Ce qu'il faut cadrer** : L'écran complet avec l'en-tête sticky pleine largeur (logo *SMART E-BANKING*, onglets pilules, profil *Yazid ESSOKTANI* avec pastille verte active) et les 4 cartes métriques Bento Grid en haut (Total Comptes, Encours en `MAD`, Courant, Épargne).
+* **Valeur démonstrative** : Qualité graphique de niveau SaaS, respect du design system Bento Grid et esthétique claire professionnelle.
+
+---
+
+#### 📸 Capture 12 : `12-angular-accounts-filters.png`
+* **Objectif** : Montrer l'ergonomie de manipulation des données bancaires.
+* **URL** : `http://localhost:4200/accounts`
+* **Action** : Cliquez sur le filtre *"Courant"* ou tapez un mot dans la barre de recherche, puis survolez le bouton de copie d'un UUID.
+* **Ce qu'il faut cadrer** : Le tableau des comptes filtré, avec les badges de type et le feedback de copie d'UUID.
+* **Valeur démonstrative** : Expérience utilisateur réactive, typographie financière rigoureuse en `JetBrains Mono` et micro-interactions.
+
+---
+
+#### 📸 Capture 13 : `13-angular-new-account-modal.png`
+* **Objectif** : Montrer le paradigme d'action contextuelle en modale centrée avec flou givré (*Frosted Glass*).
+* **Action** : Cliquez sur le bouton **"+ Nouveau Compte"**.
+* **Ce qu'il faut cadrer** : La modale ouverte au centre de l'écran avec son arrière-plan estompé en flou (`backdrop-blur-sm`), les champs de saisie du solde, du type et du client ID.
+* **Valeur démonstrative** : Ergonomie moderne évitant les rechargements de page ou les formulaires isolés.
+
+---
+
+#### 📸 Capture 14 : `14-angular-clients-directory.png`
+* **Objectif** : Présenter la gestion des clients et les avatars textuels.
+* **URL** : `http://localhost:4200/clients`
+* **Ce qu'il faut cadrer** : La page des clients avec les avatars ronds générés à partir des initiales, les emails et le bouton contextuel "+ Nouveau Client".
+* **Valeur démonstrative** : Cohérence visuelle globale et mise en valeur des entités clients.
+
+---
+
+#### 📸 Capture 15 : `15-angular-ai-chatbot-drawer.png`
+* **Objectif** : Présenter le tiroir latéral coulissant (*Slide-over Drawer*) accessible depuis n'importe quel écran.
+* **Action** : Depuis la page des comptes ou des clients, cliquez sur le bouton flottant (FAB) en bas à droite.
+* **Ce qu'il faut cadrer** : Le panneau coulissant ouvert sur le côté droit avec son champ de discussion et ses suggestions de questions, laissant transparaître le tableau en arrière-plan.
+* **Valeur démonstrative** : Fluidité d'accès à l'IA en contexte de travail sans rupture de navigation.
+
+---
+
+#### 📸 Capture 16 : `16-angular-ai-chatbot-streaming.png`
+* **Objectif** : Présenter l'expérience de chat IA complète avec streaming réactif mot par mot et Markdown.
+* **URL** : `http://localhost:4200/bot`
+* **Action** : Cliquez sur la suggestion *"Donne moi la liste des comptes bancaires"* et capturez pendant ou juste à la fin de la génération.
+* **Ce qu'il faut cadrer** : La bulle de message utilisateur et la réponse de l'assistant mise en forme en Markdown propre avec listes à puces et montants.
+* **Valeur démonstrative** : Maîtrise des flux réactifs asynchrones (Server-Sent Events / Flux WebClient) côté Angular.
+
+---
+
+## 📊 4. Script de Contrôle de Vos Captures
+
+Pour savoir en un clin d'œil quelles captures vous avez déjà enregistrées et lesquelles manquent encore, lancez cette commande dans votre terminal :
+
 ```bash
-cd angular-front
-npm install
-npm start
-# ou ng serve
+python3 -c "
+import os
+
+screens = [
+  '01-eureka-service-registry.png',
+  '02-gateway-unified-routing.png',
+  '03-customer-service-swagger.png',
+  '04-ebank-service-swagger.png',
+  '05-openfeign-customer-aggregation.png',
+  '06-resilience4j-circuit-breaker.png',
+  '07-spring-ai-mcp-tools.png',
+  '08-spring-ai-guardrail-refusal.png',
+  '09-telegram-bot-banking.png',
+  '10-discord-bot-banking.png',
+  '11-angular-dashboard-bento-grid.png',
+  '12-angular-accounts-filters.png',
+  '13-angular-new-account-modal.png',
+  '14-angular-clients-directory.png',
+  '15-angular-ai-chatbot-drawer.png',
+  '16-angular-ai-chatbot-streaming.png'
+]
+
+present = 0
+for s in screens:
+    path = os.path.join('docs', 'screenshots', s)
+    if os.path.exists(path):
+        print(f'  ✅ Présente : {s}')
+        present += 1
+    else:
+        print(f'  ❌ Manquante : {s}')
+
+print(f'\nProgression : {present}/{len(screens)} captures enregistrées dans docs/screenshots/')
+"
 ```
-- **Port** : `4200`
-- **Application** : `http://localhost:4200`
 
----
-
-## 📋 3. Détail Pas à Pas des 34 Captures d'Écran
-
-| Fichier Cible | Section | Service / Port | Action & URL à capturer | Description du contenu attendu |
-| :--- | :--- | :--- | :--- | :--- |
-| **`img.png`** | 1.1 Customer Service | `customer-service` (8056) | Ouvrir `http://localhost:8056/swagger-ui/index.html` | Page d'accueil Swagger UI montrant le contrôleur `customer-rest-controller` avec les endpoints GET `/customers` et GET `/customers/{id}`. |
-| **`img_1.png`** | 1.1 Customer Service | `customer-service` (8056) | Dérouler `GET /customers` > "Try it out" > "Execute" | Réponse HTTP 200 contenant la liste JSON des 3 clients générés par `CommandLineRunner` (Mohamed, Imane, yassine). |
-| **`img_2.png`** | 1.1 Customer Service | `customer-service` (8056) | Dérouler `GET /customers/{id}` > id `1` > "Execute" | Réponse HTTP 200 affichant le client avec id `1` (`name`: "Mohamed", `email`: "Mohamed@gmail.com"). |
-| **`img_3.png`** | 1.2 EBank Service | `ebank-service` (8057) | Ouvrir `http://localhost:8057/swagger-ui/index.html` | Swagger UI du service EBank listant les endpoints de gestion des comptes bancaires. |
-| **`img_4.png`** | 1.2 EBank Service | `ebank-service` (8057) | Dérouler `GET /accounts` > "Try it out" > "Execute" | Liste JSON des comptes bancaires générés avec `balance`, `type` (`CURRENT-ACCOUNT` / `SAVING-ACCOUNT`) et `customerId`. |
-| **`img_5.png`** | 1.2 EBank Service | `ebank-service` (8057) | Dérouler `GET /accounts/{id}` > saisir un UUID de compte | Détail JSON du compte bancaire sélectionné. |
-| **`img_6.png`** | 1.3 Gateway Service | `gateway-service` (9999) | Ouvrir dans le navigateur : `http://localhost:9999/customers` | Preuve du bon fonctionnement du routage statique/dynamique de la Gateway redirigeant vers le customer-service. |
-| **`img_7.png`** | 1.4 Discovery Service | `discovery-service` (8761) | Ouvrir `http://localhost:8761` | Tableau de bord Eureka Server montrant les instances enregistrées : `CUSTOMER-SERVICE`, `EBANK-SERVICE`, `GATEWAY-SERVICE`. |
-| **`img_8.png`** | 1.5 OpenFeign | `ebank-service` (8057) | `GET http://localhost:8057/accounts/{id}` (via Swagger ou Postman) | Objet `BankAccount` contenant l'objet `customer` complet non-null, récupéré dynamiquement via `CustomerRestClient` OpenFeign. |
-| **`img_9.png`** | 1.5 OpenFeign via Gateway | `gateway-service` (9999) | `GET http://localhost:9999/accounts/{id}` dans le navigateur ou Postman | Accès au compte enrichi par OpenFeign en transitant par la Gateway sur le port `9999`. |
-| **`img_10.png`** | 1.6 Resilience4j Fault Tolerance | `ebank-service` (8057) | **Arrêter `customer-service`** (`Ctrl+C`), puis relancer `GET http://localhost:8057/accounts/{id}` | Déclenchement de la méthode `@CircuitBreaker` fallback renvoyant le client par défaut (`name`: "Default Customer", `email`: "default@email.com"). |
-| **`img_11.png`** | 2.2 Chatbot REST Test | `ebank-bot` (8058) | `GET http://localhost:8058/chat?query=Bonjour` dans Swagger ou navigateur | Envoi de la requête simple de salutation à l'agent conversationnel. |
-| **`img_12.png`** | 2.2 Chatbot REST Test | `ebank-bot` (8058) | Réponse dans Swagger UI | Affichage de la réponse d'accueil générée par le modèle Spring AI Gemini. |
-| **`img_13.png`** | 2.2 Chatbot REST Test | Postman / Navigateur | Vue brute de la réponse | Vue agrandie de la réponse d'assistance bancaire formatée. |
-| **`img_14.png`** | 2.3 MCP Tool Calls | `ebank-bot` (8058) | Query : `http://localhost:8058/chat?query=Donne moi la liste des comptes bancaires` | Requête invitant l'agent AI à inspecter les comptes disponibles. |
-| **`img_15.png`** | 2.3 MCP Tool Calls | `ebank-bot` (8058) | Réponse de l'agent | L'agent appelle automatiquement l'outil MCP `getAllBankAccounts` exposé par `ebank-service` et retourne la liste formatée. |
-| **`img_16.png`** | 2.3 MCP Tool Calls | `ebank-bot` (8058) | Query : `http://localhost:8058/chat?query=Quelles sont les informations du client 1` | Requête demandant les détails du client numéro 1. |
-| **`img_17.png`** | 2.3 MCP Tool Calls | `ebank-bot` (8058) | Réponse de l'agent | Exécution de l'outil MCP `getCustomerById` exposé par `customer-service` avec restitution de "Mohamed". |
-| **`img_18.png`** | 2.3 System Message | `ebank-bot` | Code ou console montrant le System Prompt | Capture montrant la contrainte de rôle : l'agent doit se comporter strictement en assistant bancaire et refuser les questions hors sujet. |
-| **`img_19.png`** | 2.3 Consultation Soldes | `ebank-bot` (8058) | Query : `http://localhost:8058/chat?query=Quel est le solde du compte [UUID]` | Réponse de l'agent donnant le montant et la devise du solde. |
-| **`img_20.png`** | 2.3 Détails de Compte | `ebank-bot` (8058) | Query ciblant le type de compte (Courant / Épargne) | L'agent répond avec précision sur la nature du compte bancaire. |
-| **`img_21.png`** | 2.3 Exécution Outil par Id | `ebank-bot` (8058) | Logs console de `ebank-bot` | Logs montrant l'appel MCP Tool `getBankAccountById` avec l'argument id. |
-| **`img_22.png`** | 2.3 Test Hors Périmètre | `ebank-bot` (8058) | Query : `http://localhost:8058/chat?query=Quelle est la capitale de la France ?` | Test d'une question hors domaine financier. |
-| **`img_23.png`** | 2.3 Refus Cadré | `ebank-bot` (8058) | Réponse de l'agent | L'agent refuse poliment de répondre en expliquant qu'il est uniquement habilité à assister sur les opérations bancaires. |
-| **`img_24.png`** | 2.5 Discord Bot | Client Discord | Salon Discord avec le Bot | Interaction dans Discord : envoyer une commande ou mentionner le bot, qui répond avec les informations bancaires. |
-| **`img_25.png`** | 2.4 Telegram Bot | Client Telegram | Conversation avec `@EbankBotarm` | Échange dans Telegram : envoi de questions bancaires et réception des réponses de l'agent en temps réel. |
-| **`img_26.png`** | 3.1 Angular Setup | Terminal | Commande `ng serve` | Terminal affichant la compilation réussie du projet Angular sur `http://localhost:4200/`. |
-| **`img_27.png`** | 3.1 Angular Navbar | Navigateur `http://localhost:4200` | Page d'accueil | Interface web affichant la barre de navigation Bootstrap avec les liens : *Accounts*, *Clients*, *Chatbot*. |
-| **`img_28.png`** | 3.1 Angular Accounts | Navigateur `http://localhost:4200/accounts` | Tableau des comptes | Tableau moderne listant les comptes bancaires (ID, Solde, Type, Client ID) récupérés via la Gateway port 9999. |
-| **`img_29.png`** | 3.2 Loading Spinner | Navigateur `http://localhost:4200/accounts` | Lors du rechargement de page | Affichage du spinner de chargement animé au centre de l'écran pendant l'exécution de la requête HTTP. |
-| **`img_30.png`** | 3.3 Angular Chatbot UI | Navigateur `http://localhost:4200/bot` | Page du chatbot | Interface de discussion avec bulle de conversation, avatar de l'assistant et zone de saisie. |
-| **`img_31.png`** | 3.3 Prompt Submission | Navigateur `http://localhost:4200/bot` | Saisie d'une question dans le chat | Question tapée dans l'input (ex: "Bonjour, liste mes comptes s'il te plaît"). |
-| **`img_32.png`** | 3.3 Streaming Response | Navigateur `http://localhost:4200/bot` | Pendant la génération de réponse | Apparition progressive du texte mot par mot grâce au flux réactif SSE/Flux (`chatStream`). |
-| **`img_33.png`** | 3.3 Markdown Rendering | Navigateur `http://localhost:4200/bot` | Fin de réponse de l'agent | Restitution finale enrichie avec titres, listes à puces Markdown et style épuré. |
-
----
-
-## 💡 4. Astuces pour Remplacer Rapidement les Fichiers
-
-1. Prenez la capture d'écran de la zone voulue.
-2. Écrasez le fichier correspondant à la racine :
-   ```bash
-   # Exemple pour la capture 1
-   mv /chemin/vers/capture.png ./img.png
-   ```
-3. Vérifiez le rendu instantanément dans votre éditeur ou sur GitHub !
-
+Dès qu'une capture est enregistrée, elle apparaît instantanément dans votre documentation !
