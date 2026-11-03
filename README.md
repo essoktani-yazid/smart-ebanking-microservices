@@ -234,12 +234,6 @@ Objectifs de cette partie :
 > 📸 **Capture 11** : *Page d'accueil de la plateforme avec son en-tête moderne, son profil utilisateur et sa grille Bento de métriques financières en direct.*  
 ![Angular Dashboard Bento Grid](docs/screenshots/11-angular-dashboard-bento-grid.png)
 
-> 💡 **Comment prendre cette capture :**
-> - **Nom du fichier** : `docs/screenshots/11-angular-dashboard-bento-grid.png`
-> - **URL à ouvrir** : `http://localhost:4200` (ou URL du tunnel Cloudflare)
-> - **Action** : Ouvrez la page d'accueil en plein écran (mode clair).
-> - **À cadrer** : Le haut de page avec le logo *SMART E-BANKING*, le badge statut Gateway vert, le profil *Yazid ESSOKTANI (Master SDIA2)* et les 4 cartes Bento (Total Comptes, Encours MAD, Courants, Épargne).
-
 ---
 
 #### 4.2 Registre des Comptes Bancaires & Actions Rapides
@@ -251,12 +245,6 @@ Objectifs de cette partie :
 > 📸 **Capture 12** : *Registre des comptes bancaires avec filtrage dynamique par type, recherche instantanée et copie ergonomique des UUIDs.*  
 ![Angular Accounts Filters and Actions](docs/screenshots/12-angular-accounts-filters.png)
 
-> 💡 **Comment prendre cette capture :**
-> - **Nom du fichier** : `docs/screenshots/12-angular-accounts-filters.png`
-> - **URL à ouvrir** : `http://localhost:4200` (ou URL du tunnel Cloudflare)
-> - **Action** : Cliquez sur le filtre "Courant" ou "Épargne" et tapez un filtre dans la recherche.
-> - **À cadrer** : La table Bento filtrée affichant les lignes de comptes, les pastilles de types et les boutons d'action rapide.
-
 ---
 
 #### 4.3 Modale Contextuelle d'Ajout de Compte (*Frosted Glass*)
@@ -266,12 +254,6 @@ Objectifs de cette partie :
 
 > 📸 **Capture 13** : *Modale contextuelle "+ Nouveau Compte" en verre dépoli permettant la création immédiate d'un compte sans quitter la page.*  
 ![Angular New Account Modal](docs/screenshots/13-angular-new-account-modal.png)
-
-> 💡 **Comment prendre cette capture :**
-> - **Nom du fichier** : `docs/screenshots/13-angular-new-account-modal.png`
-> - **URL à ouvrir** : `http://localhost:4200` (ou URL du tunnel Cloudflare)
-> - **Action** : Cliquez sur le bouton bleu **"+ Nouveau Compte"** en haut de la table des comptes.
-> - **À cadrer** : La modale givrée ouverte au centre de l'écran avec son flou d'arrière-plan (`backdrop-blur-sm`), les champs et le bouton "Créer le compte".
 
 ---
 
@@ -283,12 +265,6 @@ Objectifs de cette partie :
 > 📸 **Capture 14** : *Répertoire des clients bancaires avec avatars, coordonnées certifiées et modale contextuelle d'enregistrement.*  
 ![Angular Clients Directory](docs/screenshots/14-angular-clients-directory.png)
 
-> 💡 **Comment prendre cette capture :**
-> - **Nom du fichier** : `docs/screenshots/14-angular-clients-directory.png`
-> - **URL à ouvrir** : `http://localhost:4200/clients` (ou cliquez sur "Clients" dans le menu)
-> - **Action** : Affichez la page du répertoire des clients.
-> - **À cadrer** : La grille Bento des clients avec les avatars circulaires textuels (ex: "MO", "IM", "YA"), les emails et la carte d'indicateurs de persistance.
-
 ---
 
 #### 4.5 Tiroir Latéral Coulissant de l'Assistant IA (Slide-over Drawer)
@@ -298,12 +274,6 @@ Objectifs de cette partie :
 
 > 📸 **Capture 15** : *Tiroir latéral coulissant pour l'assistant IA accessible depuis n'importe quelle vue de l'application via le bouton flottant.*  
 ![Angular AI Chatbot Drawer](docs/screenshots/15-angular-ai-chatbot-drawer.png)
-
-> 💡 **Comment prendre cette capture :**
-> - **Nom du fichier** : `docs/screenshots/15-angular-ai-chatbot-drawer.png`
-> - **URL à ouvrir** : `http://localhost:4200` (depuis n'importe quelle vue)
-> - **Action** : Cliquez sur le Bouton Flottant (icône étincelle/robot bleue en bas à droite).
-> - **À cadrer** : Le panneau latéral coulissant (*Slide-over Drawer*) déployé sur le côté droit de l'écran avec un message de bienvenue ou une conversation amorcée.
 
 ---
 
@@ -315,12 +285,6 @@ Objectifs de cette partie :
 
 > 📸 **Capture 16** : *Interface de discussion avec l'assistant IA : saisie par suggestions rapides, streaming progressif en temps réel et rendu Markdown.*  
 ![Angular AI Chatbot Streaming](docs/screenshots/16-angular-ai-chatbot-streaming.png)
-
-> 💡 **Comment prendre cette capture :**
-> - **Nom du fichier** : `docs/screenshots/16-angular-ai-chatbot-streaming.png`
-> - **URL à ouvrir** : `http://localhost:4200/bot` (ou cliquez sur "Assistant IA" dans la barre de navigation)
-> - **Action** : Cliquez sur une suggestion rapide (ex: *"Donne moi la liste des comptes"*) et laissez l'IA générer la réponse.
-> - **À cadrer** : La page complète du bot montrant les pilules de suggestions, la bulle utilisateur et la bulle de réponse de l'IA avec son rendu Markdown riche et ses tableaux.
 
 ---
 
