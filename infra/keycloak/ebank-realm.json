@@ -1,0 +1,85 @@
+{
+  "realm": "ebank",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "CLIENT" },
+      { "name": "CONSEILLER" },
+      { "name": "TELEGRAM_BOT" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ebank-angular",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:4200/*"],
+      "webOrigins": ["http://localhost:4200"],
+      "attributes": { "pkce.code.challenge.method": "S256" },
+      "protocolMappers": [
+        {
+          "name": "ebank API audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "ebank-api", "access.token.claim": "true" }
+        }
+      ]
+    },
+    {
+      "clientId": "credit-telegram",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${CREDIT_BOT_SECRET}",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "ebank API audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "ebank-api", "access.token.claim": "true" }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "cliente",
+      "enabled": true,
+      "firstName": "Nadia",
+      "lastName": "Amrani",
+      "email": "nadia@ebank.example",
+      "realmRoles": ["CLIENT"],
+      "credentials": [{ "type": "password", "value": "ClientDemo2026!", "temporary": false }]
+    },
+    {
+      "username": "autre-client",
+      "enabled": true,
+      "firstName": "Youssef",
+      "lastName": "Karimi",
+      "email": "youssef@ebank.example",
+      "realmRoles": ["CLIENT"],
+      "credentials": [{ "type": "password", "value": "ClientDemo2026!", "temporary": false }]
+    },
+    {
+      "username": "conseiller",
+      "enabled": true,
+      "firstName": "Salma",
+      "lastName": "Idrissi",
+      "email": "salma@ebank.example",
+      "realmRoles": ["CONSEILLER"],
+      "credentials": [{ "type": "password", "value": "ConseilDemo2026!", "temporary": false }]
+    },
+    {
+      "username": "service-account-credit-telegram",
+      "enabled": true,
+      "serviceAccountClientId": "credit-telegram",
+      "realmRoles": ["TELEGRAM_BOT"]
+    }
+  ]
+}
