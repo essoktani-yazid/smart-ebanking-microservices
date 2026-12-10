@@ -36,3 +36,7 @@ build/
 logs/
 *.log
 
+
+/data/
+/credit-service/data/
+/notification-service/data/

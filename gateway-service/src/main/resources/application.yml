@@ -22,6 +22,10 @@ spring:
                 - Path=/EBANK-BOT/**
               filters:
                 - RewritePath=/EBANK-BOT/(?<remaining>.*), /${remaining}
+            - id: credit-service-route
+              uri: http://127.0.0.1:8059
+              predicates:
+                - Path=/api/credits,/api/credits/**
           globalcors:
             cors-configurations:
               '[/**]':
