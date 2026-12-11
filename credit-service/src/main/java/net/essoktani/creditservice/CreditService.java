@@ -33,8 +33,11 @@ class CreditService {
 
     private final JdbcClient db;
 
-    CreditService(JdbcClient db) {
+    private final CreditOutbox outbox;
+
+    CreditService(JdbcClient db, CreditOutbox outbox) {
         this.db = db;
+        this.outbox = outbox;
     }
 
     @Transactional
@@ -65,7 +68,9 @@ class CreditService {
             }
             return existing;
         }
-        return findOwn(customerId, reference);
+        CreditRequest request = findOwn(customerId, reference);
+        outbox.record("CREATED", customerId, request);
+        return request;
     }
 
     List<CreditRequest> findOwn(String customerId) {
@@ -117,11 +122,13 @@ class CreditService {
                 .param("status", input.status().name()).param("reason", reason).param("advisor", advisorId)
                 .param("decided", OffsetDateTime.ofInstant(Instant.now(), ZoneOffset.UTC))
                 .param("reference", reference).update();
-        CreditRequest request = db.sql("SELECT * FROM credit_request WHERE reference = :reference")
-                .param("reference", reference).query(CREDIT).optional().orElseThrow(CreditService::notFound);
+        String customerId = db.sql("SELECT customer_id FROM credit_request WHERE reference = :reference")
+                .param("reference", reference).query(String.class).optional().orElseThrow(CreditService::notFound);
         if (updated == 0) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Cette demande a déjà fait l’objet d’une décision.");
         }
+        CreditRequest request = findOwn(customerId, reference);
+        outbox.record("DECIDED", customerId, request);
         return request;
     }
 

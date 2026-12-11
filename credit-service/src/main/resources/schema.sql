@@ -17,3 +17,9 @@ CREATE TABLE IF NOT EXISTS credit_request (
 );
 CREATE INDEX IF NOT EXISTS credit_customer_date ON credit_request (customer_id, submitted_at);
 CREATE INDEX IF NOT EXISTS credit_deposit_date ON credit_request (submitted_at);
+
+CREATE TABLE IF NOT EXISTS credit_outbox (
+    sequence_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    reference UUID NOT NULL,
+    payload CLOB NOT NULL
+);
