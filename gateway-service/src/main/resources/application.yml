@@ -26,6 +26,10 @@ spring:
               uri: http://127.0.0.1:8059
               predicates:
                 - Path=/api/credits,/api/credits/**
+            - id: notification-service-route
+              uri: http://127.0.0.1:8060
+              predicates:
+                - Path=/api/notifications
           globalcors:
             cors-configurations:
               '[/**]':
