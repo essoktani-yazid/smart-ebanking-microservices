@@ -35,9 +35,24 @@ class CreditService {
 
     private final CreditOutbox outbox;
 
-    CreditService(JdbcClient db, CreditOutbox outbox) {
+    private final TelegramLinks links;
+
+    CreditService(JdbcClient db, CreditOutbox outbox, TelegramLinks links) {
         this.db = db;
         this.outbox = outbox;
+        this.links = links;
+    }
+
+    @Transactional
+    public CreditRequest submitFromTelegram(long telegramId, UUID linkId, UUID submissionId,
+                                            BigDecimal amount, int durationMonths) {
+        TelegramLinks.Link identity = links.lockIdentity(telegramId);
+        if (!identity.linkId().equals(linkId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "L’association a changé. Envoyez /credit pour recommencer.");
+        }
+        return submit(identity.customerId(), identity.customerLabel(), CreditRequest.Channel.TELEGRAM,
+                new CreditRequest.Submission(submissionId, amount, durationMonths));
     }
 
     @Transactional

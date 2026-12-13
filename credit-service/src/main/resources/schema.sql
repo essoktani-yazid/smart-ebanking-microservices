@@ -23,3 +23,17 @@ CREATE TABLE IF NOT EXISTS credit_outbox (
     reference UUID NOT NULL,
     payload CLOB NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS telegram_link (
+    customer_id VARCHAR(255) PRIMARY KEY,
+    customer_label VARCHAR(255) NOT NULL,
+    telegram_id BIGINT NOT NULL UNIQUE,
+    link_id UUID NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS telegram_link_code (
+    customer_id VARCHAR(255) PRIMARY KEY,
+    customer_label VARCHAR(255) NOT NULL,
+    code_hash VARCHAR(64) NOT NULL UNIQUE,
+    expires_at TIMESTAMP WITH TIME ZONE NOT NULL
+);

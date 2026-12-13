@@ -25,6 +25,7 @@ class CreditSecurity {
                 return List.of();
             }
             return roles.stream().filter(String.class::isInstance)
+                    .filter(role -> !"TELEGRAM_BOT".equals(role) || "credit-telegram".equals(jwt.getClaimAsString("azp")))
                     .<GrantedAuthority>map(role -> new SimpleGrantedAuthority("ROLE_" + role)).toList();
         });
         return http
@@ -32,6 +33,7 @@ class CreditSecurity {
                 .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/mcp", "/mcp/**").hasRole("TELEGRAM_BOT")
                         .requestMatchers("/api/credits/advisor/**").hasRole("CONSEILLER")
                         .requestMatchers("/api/credits", "/api/credits/**").hasRole("CLIENT")
                         .anyRequest().denyAll())
