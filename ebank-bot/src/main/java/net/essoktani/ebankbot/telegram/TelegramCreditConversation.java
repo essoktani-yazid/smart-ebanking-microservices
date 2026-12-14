@@ -25,7 +25,7 @@ class TelegramCreditConversation {
     String respond(long sender, boolean privateChat, String input) {
         String command = input.split("\\s+", 2)[0].split("@", 2)[0].toLowerCase(Locale.ROOT);
         boolean creditCommand = switch (command) {
-            case "/lier", "/credit", "/annuler", "/aidecredit", "confirmer" -> true;
+            case "/lier", "/credit", "/annuler", "/aidecredit", "/suivi", "confirmer" -> true;
             default -> false;
         };
         if (!privateChat) {
@@ -34,9 +34,10 @@ class TelegramCreditConversation {
 
         try {
             return switch (command) {
-                case "/aidecredit" -> "Commandes crédit : /lier CODE, /credit et /annuler.";
+                case "/aidecredit" -> "Commandes crédit : /lier CODE, /credit, /annuler et /suivi [référence].";
                 case "/lier" -> link(sender, input);
                 case "/credit" -> startDraft(sender);
+                case "/suivi" -> status(sender, input);
                 case "/annuler" -> {
                     drafts.remove(sender);
                     yield "Brouillon annulé.";
@@ -56,6 +57,13 @@ class TelegramCreditConversation {
         }
         return CreditMcpClient.message(mcp.call("credit_telegram_link",
                 Map.of("telegramId", sender, "code", parts[1].strip())));
+    }
+
+    private String status(long sender, String input) {
+        String[] parts = input.split("\\s+", 2);
+        String reference = parts.length == 2 ? parts[1].strip() : "";
+        return CreditMcpClient.message(mcp.call("credit_telegram_status",
+                Map.of("telegramId", sender, "reference", reference)));
     }
 
     private String startDraft(long sender) {

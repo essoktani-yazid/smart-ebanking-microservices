@@ -43,6 +43,29 @@ class TelegramCreditTools {
         });
     }
 
+    @McpTool(name = "credit_telegram_status", description = "Consulter le statut des demandes de l’expéditeur Telegram.")
+    public CallToolResult status(long telegramId, String reference) {
+        return execute(() -> {
+            String customerId = links.identity(telegramId).customerId();
+            if (!reference.isBlank()) {
+                return reply(statusLine(credits.findOwn(customerId, UUID.fromString(reference))));
+            }
+            var recent = credits.findOwn(customerId).stream().limit(5).map(this::statusLine).toList();
+            return reply(recent.isEmpty() ? "Vous n’avez aucune demande de crédit."
+                    : "Vos dernières demandes :\n" + String.join("\n", recent));
+        });
+    }
+
+    private String statusLine(CreditRequest request) {
+        String status = switch (request.status()) {
+            case PENDING -> "En attente";
+            case ACCEPTED -> "Acceptée";
+            case REFUSED -> "Refusée";
+        };
+        return request.reference() + " · " + status
+                + (request.decisionReason() == null ? "" : "\nMotif : " + request.decisionReason());
+    }
+
     private CallToolResult execute(Supplier<CallToolResult> action) {
         try {
             return action.get();
