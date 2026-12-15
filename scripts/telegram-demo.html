@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur Telegram · E-Bank</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef4f8; color: #173143; font: 15px/1.55 system-ui, sans-serif; }
+  main { max-width: 780px; min-height: 100vh; margin: auto; padding: 24px; }
+  header, form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { margin: 0; font-size: 24px; }
+  p { margin: 4px 0 14px; color: #476172; }
+  .chat { min-height: 280px; margin: 16px 0; padding: 16px; border: 1px solid #d5e2eb; border-radius: 14px; background: #e7f0f5; }
+  article { width: fit-content; max-width: 92%; margin: 0 0 8px; padding: 8px 13px; border-radius: 12px; background: white; }
+  article[data-own="true"] { margin-left: auto; background: #d5edfd; }
+  strong { display: block; color: #106796; font-size: 12px; }
+  span { overflow-wrap: anywhere; white-space: pre-wrap; }
+  input, select, button { border: 1px solid #b8cedb; border-radius: 8px; padding: 9px 12px; font: inherit; }
+  input { flex: 1 1 240px; }
+  button { border-color: #126b96; background: #126b96; color: white; cursor: pointer; }
+</style>
+<main>
+  <header>
+    <h1>Conversation crédit E-Bank</h1>
+    <label>Compte Telegram <select id="user"><option value="61001">Nadia</option><option value="61002">Youssef</option></select></label>
+  </header>
+  <p>Simulateur Telegram local relié au bot Spring et à son serveur MCP.</p>
+  <div class="chat" id="chat" role="log"></div>
+  <form id="form">
+    <input id="text" aria-label="Message" placeholder="Écrire un message" required>
+    <button type="submit">Envoyer</button>
+  </form>
+  <p id="error" role="alert"></p>
+</main>
+<script>
+  const user = document.querySelector('#user');
+  const chat = document.querySelector('#chat');
+  const text = document.querySelector('#text');
+  let previous = '';
+
+  async function refresh() {
+    const selected = user.value;
+    const result = await fetch('/messages?user=' + selected);
+    const messages = await result.json();
+    const signature = JSON.stringify(messages);
+    if (selected !== user.value || signature === previous) return;
+    previous = signature;
+    chat.replaceChildren(...messages.map(message => {
+      const entry = document.createElement('article');
+      entry.dataset.own = message.sender === 'Vous';
+      const sender = document.createElement('strong');
+      const content = document.createElement('span');
+      sender.textContent = message.sender;
+      content.textContent = message.text;
+      entry.append(sender, content);
+      return entry;
+    }));
+  }
+
+  user.addEventListener('change', refresh);
+  document.querySelector('#form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const result = await fetch('/messages', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({user: user.value, text: text.value})});
+    document.querySelector('#error').textContent = result.ok ? '' : 'Le message n’a pas pu être envoyé.';
+    if (result.ok) text.value = '';
+    await refresh();
+  });
+  setInterval(refresh, 500);
+  refresh();
+</script>
+</html>
