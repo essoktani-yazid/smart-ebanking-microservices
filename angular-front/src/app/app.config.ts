@@ -6,11 +6,13 @@ import {provideHttpClient, withInterceptors} from '@angular/common/http';
 import { provideMarkdown } from 'ngx-markdown';
 import {loadingInterceptorInterceptor} from './interceptors/loading-interceptor.interceptor';
 
+import { creditAuthInterceptor } from './auth/credit-auth.interceptor';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([loadingInterceptorInterceptor])),
+    provideHttpClient(withInterceptors([loadingInterceptorInterceptor, creditAuthInterceptor])),
     provideMarkdown()
   ]
 };
