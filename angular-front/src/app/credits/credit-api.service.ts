@@ -15,6 +15,14 @@ export interface CreditRequest {
   decisionReason: string | null;
 }
 
+export interface CreditDashboard {
+  pending: number;
+  accepted: number;
+  refused: number;
+  averageDecisionSeconds: number | null;
+  requests: CreditRequest[];
+}
+
 export interface CreditSubmission {
   submissionId: string;
   amount: number;
@@ -47,6 +55,18 @@ export class CreditApiService {
 
   submit(submission: CreditSubmission) {
     return this.http.post<CreditRequest>(this.path, submission);
+  }
+
+  dashboard(from: string, to: string) {
+    const params = new URLSearchParams();
+    if (from) params.set('from', from);
+    if (to) params.set('to', to);
+    const query = params.size ? `?${params}` : '';
+    return this.http.get<CreditDashboard>(this.path + '/advisor/dashboard' + query);
+  }
+
+  decide(reference: string, status: 'ACCEPTED' | 'REFUSED', reason: string) {
+    return this.http.post<CreditRequest>(this.path + `/advisor/${reference}/decision`, { status, reason });
   }
 
   telegramLink() {

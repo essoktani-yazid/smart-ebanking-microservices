@@ -25,9 +25,11 @@
         class="mt-5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Se connecter</button>
       @if (auth.error()) { <p class="mt-3 text-sm text-rose-700" role="alert">{{ auth.error() }}</p> }
     </section>
+  } @else if (auth.roles().includes('CONSEILLER')) {
+    <app-advisor-dashboard />
   } @else if (auth.roles().includes('CLIENT')) {
     <app-customer-credits />
   } @else {
-    <p class="text-sm text-slate-700">Ce compte ne dispose pas d’un accès client.</p>
+    <p class="text-sm text-slate-700">Ce compte ne dispose pas d’un accès crédit.</p>
   }
 </main>
