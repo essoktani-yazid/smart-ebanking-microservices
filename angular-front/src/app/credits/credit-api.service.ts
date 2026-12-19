@@ -15,6 +15,14 @@ export interface CreditRequest {
   decisionReason: string | null;
 }
 
+export interface CreditNotification {
+  eventId: string;
+  reference: string;
+  status: 'ACCEPTED' | 'REFUSED';
+  reason: string;
+  decidedAt: string;
+}
+
 export interface CreditDashboard {
   pending: number;
   accepted: number;
@@ -67,6 +75,10 @@ export class CreditApiService {
 
   decide(reference: string, status: 'ACCEPTED' | 'REFUSED', reason: string) {
     return this.http.post<CreditRequest>(this.path + `/advisor/${reference}/decision`, { status, reason });
+  }
+
+  notifications() {
+    return this.http.get<CreditNotification[]>('/api/notifications');
   }
 
   telegramLink() {

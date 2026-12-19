@@ -5,9 +5,11 @@ import {
   CREDIT_STATUS_LABELS, CreditApiService, creditError, CreditRequest, CreditSubmission
 } from './credit-api.service';
 
+import { CreditNotificationsComponent } from './credit-notifications.component';
+
 @Component({
   selector: 'app-customer-credits',
-  imports: [FormsModule, CurrencyPipe, DatePipe],
+  imports: [FormsModule, CurrencyPipe, DatePipe, CreditNotificationsComponent],
   templateUrl: './customer-credits.component.html'
 })
 export class CustomerCreditsComponent implements OnInit {
