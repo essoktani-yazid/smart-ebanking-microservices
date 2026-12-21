@@ -10,7 +10,7 @@
   header, form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   h1 { margin: 0; font-size: 24px; }
   p { margin: 4px 0 14px; color: #476172; }
-  .chat { min-height: 280px; margin: 16px 0; padding: 16px; border: 1px solid #d5e2eb; border-radius: 14px; background: #e7f0f5; }
+  .chat { height: min(64vh, 530px); min-height: 280px; overflow-y: auto; margin: 16px 0; padding: 16px; border: 1px solid #d5e2eb; border-radius: 14px; background: #e7f0f5; }
   article { width: fit-content; max-width: 92%; margin: 0 0 8px; padding: 8px 13px; border-radius: 12px; background: white; }
   article[data-own="true"] { margin-left: auto; background: #d5edfd; }
   strong { display: block; color: #106796; font-size: 12px; }
@@ -55,6 +55,7 @@
       entry.append(sender, content);
       return entry;
     }));
+    chat.scrollTop = chat.scrollHeight;
   }
 
   user.addEventListener('change', refresh);
