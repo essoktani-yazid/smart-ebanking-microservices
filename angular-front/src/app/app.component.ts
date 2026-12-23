@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpDownloadProgressEvent, HttpEventType } from '@angular/common/http';
 import { Observable, map, catchError, of } from 'rxjs';
 import { MarkdownComponent } from 'ngx-markdown';
+import { CreditAuthService } from './auth/credit-auth.service';
 import { LoadingService } from './services/loading.service';
 import { getGatewayUrl } from './config/api.config';
 
@@ -23,6 +24,7 @@ import { getGatewayUrl } from './config/api.config';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
+  readonly creditAuth = inject(CreditAuthService);
   title = 'Smart E-Banking';
   public loadingService = inject(LoadingService);
   private http = inject(HttpClient);

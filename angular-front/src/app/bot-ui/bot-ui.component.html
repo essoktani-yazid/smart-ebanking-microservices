@@ -1,147 +1,88 @@
-<div class="max-w-4xl mx-auto space-y-6 animate-fade-in">
-
-  <!-- En-tête Bento de l'Assistant IA -->
-  <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-    <div class="flex items-center gap-3.5">
-      <div class="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center text-xl shadow-2xs">
-        <i class="bi bi-robot"></i>
-      </div>
-      <div>
-        <div class="flex items-center gap-2">
-          <h2 class="font-bold text-slate-900 text-base tracking-tight">Agent Conversationnel E-Banking</h2>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            En ligne
-          </span>
-        </div>
-        <p class="text-xs text-slate-500 mt-0.5">Propulsé par Spring AI, Google Gemini et le protocole MCP (Model Context Protocol)</p>
-      </div>
-    </div>
-
-    <!-- Badges Techniques -->
-    <div class="flex flex-wrap items-center gap-1.5">
-      <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[11px] text-slate-700">
-        gemini-3.5-flash-lite
-      </span>
-      <span class="px-2.5 py-1 rounded-lg bg-purple-50 border border-purple-200 font-mono text-[11px] text-purple-700 font-medium">
-        MCP Tools
-      </span>
-      <span class="px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 font-mono text-[11px] text-teal-700 font-medium">
-        Port 8058
-      </span>
-    </div>
-  </div>
-
-  <!-- Puces de Suggestions Rapides (Quick Chips) -->
-  <div class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs">
-    <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5">
-      <i class="bi bi-lightning-charge-fill text-teal-600"></i>
-      <span>Questions suggérées pour tester les outils MCP</span>
-    </div>
-    <div class="flex flex-wrap gap-2">
-      @for (suggestion of suggestedQueries; track suggestion) {
-        <button
-          (click)="selectSuggestion(suggestion)"
-          [disabled]="isStreaming"
-          class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-200 text-xs transition active:scale-95 text-left disabled:opacity-50">
-          {{ suggestion }}
-        </button>
-      }
-    </div>
-  </div>
-
-  <!-- Zone de Discussion (Messages) -->
-  <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
-    
-    <!-- Liste des Messages Déroulants -->
-    <div class="p-5 sm:p-6 space-y-5 min-h-[380px] max-h-[560px] overflow-y-auto bg-slate-50/40">
-      
+<div class="space-y-4">
+  <section aria-label="Conversation avec l’assistant E-Banking"
+    class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <div #history class="h-[min(72vh,650px)] min-h-[300px] space-y-5 overflow-y-auto bg-slate-50/50 p-4 sm:p-6"
+      role="log" aria-label="Messages">
       @for (msg of messages; track $index) {
-        
         @if (msg.role === 'user') {
-          <!-- Message Utilisateur -->
-          <div class="flex justify-end animate-message-in">
-            <div class="max-w-lg bg-teal-600 text-white p-3.5 sm:p-4 rounded-2xl rounded-tr-xs shadow-xs text-xs leading-relaxed">
-              <div class="flex items-center justify-between gap-4 mb-1 text-[10px] text-teal-100 font-mono">
+          <div class="flex justify-end">
+            <div class="max-w-lg rounded-2xl bg-teal-600 p-4 text-xs leading-relaxed text-white">
+              <div class="mb-2 flex items-center justify-between gap-4 font-mono text-[11px] text-teal-100">
                 <span>Vous</span>
-                <span>{{ msg.time | date:'HH:mm' }}</span>
+                <time>{{ msg.time | date:'HH:mm' }}</time>
               </div>
               <p class="whitespace-pre-wrap">{{ msg.content }}</p>
             </div>
           </div>
         } @else {
-          <!-- Message Assistant IA -->
-          <div class="flex items-start gap-3 animate-message-in">
-            <div class="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">
-              <i class="bi bi-robot"></i>
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700">
+              <i class="bi bi-robot" aria-hidden="true"></i>
             </div>
-            <div class="flex-1 bg-white p-4 sm:p-5 rounded-2xl rounded-tl-xs border border-slate-200/90 shadow-2xs text-xs leading-relaxed">
-              <div class="flex items-center justify-between gap-4 pb-2 mb-2 border-b border-slate-100 text-[11px] text-slate-400 font-mono">
-                <span class="font-semibold text-slate-800 font-sans">Assistant E-Banking</span>
-                <span>{{ msg.time | date:'HH:mm' }}</span>
+            <div class="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white p-4 text-xs leading-relaxed sm:p-5">
+              <div class="mb-2 flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="font-semibold text-slate-800">Assistant E-Banking</span>
+                <time class="font-mono text-[11px] text-slate-400">{{ msg.time | date:'HH:mm' }}</time>
               </div>
-              <div class="prose prose-sm max-w-none prose-slate text-slate-800">
-                <markdown [data]="msg.content"></markdown>
-              </div>
+              <markdown [data]="msg.content"></markdown>
             </div>
           </div>
         }
-
       }
 
-      <!-- En Cours de Streaming Réactif -->
       @if (isStreaming) {
-        <div class="flex items-start gap-3 animate-message-in">
-          <div class="w-8 h-8 rounded-lg bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">
-            <i class="bi bi-robot"></i>
+        <div class="flex items-start gap-3">
+          <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700">
+            <i class="bi bi-robot" aria-hidden="true"></i>
           </div>
-          <div class="flex-1 bg-white p-4 sm:p-5 rounded-2xl rounded-tl-xs border border-teal-200/80 shadow-2xs text-xs leading-relaxed">
-            <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100 text-[11px] text-teal-700 font-mono">
-              <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-              <span class="font-semibold font-sans">Réponse en streaming...</span>
+          <div class="min-w-0 flex-1 rounded-2xl border border-teal-200 bg-white p-4 text-xs leading-relaxed sm:p-5">
+            <div class="mb-2 flex items-center gap-2 border-b border-slate-100 pb-2 text-teal-700">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-teal-500" aria-hidden="true"></span>
+              <span class="font-semibold">Réponse en streaming…</span>
             </div>
-            <div class="prose prose-sm max-w-none prose-slate text-slate-800">
-              <markdown [data]="currentStreamingResponse"></markdown>
-            </div>
+            <markdown [data]="currentStreamingResponse"></markdown>
           </div>
         </div>
       }
-
     </div>
 
-    <!-- Barre de Saisie & Envoi -->
-    <div class="p-4 border-t border-slate-200 bg-white">
-      <form (submit)="askAgentStream()" class="flex items-center gap-2.5">
-        <div class="relative flex-1">
-          <input
-            [(ngModel)]="query"
-            name="chatQuery"
-            type="text"
-            placeholder="Posez une question à l'assistant (ex: 'Solde du compte', 'Liste des clients')..."
-            class="w-full px-4 py-2.5 text-xs rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-hidden focus:border-teal-500 focus:bg-white transition"
-            [disabled]="isStreaming"
-          />
+    <div class="border-t border-slate-200 p-4">
+      <form (ngSubmit)="askAgentStream()" class="rounded-2xl border border-slate-300 bg-slate-50 px-3 py-2">
+        <textarea [(ngModel)]="query" name="chatQuery" rows="2" (keydown.enter)="submitOnEnter($event)"
+          aria-label="Question à l’assistant"
+          placeholder="Posez une question à l’assistant (ex. « Donne moi la liste des comptes bancaires »)…"
+          class="w-full resize-y bg-transparent p-2 text-xs text-slate-900 outline-none placeholder:text-slate-400"
+          [disabled]="isStreaming"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2">
+          <span class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700">
+            <i class="bi bi-stars text-teal-600" aria-hidden="true"></i> gemini-3.5-flash-lite
+          </span>
+          <div class="ml-auto flex items-center gap-3">
+            <span class="hidden text-[11px] text-slate-500 sm:inline">
+              <kbd class="rounded border border-slate-200 px-1.5 py-0.5 font-mono">Entrée</kbd> pour envoyer
+            </span>
+            <button type="submit" [disabled]="!query.trim() || isStreaming"
+              class="flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700 disabled:opacity-50">
+              <i class="bi bi-send-fill" aria-hidden="true"></i>
+              {{ isStreaming ? 'Génération…' : 'Envoyer' }}
+            </button>
+          </div>
         </div>
-
-        <button
-          type="submit"
-          [disabled]="!query.trim() || isStreaming"
-          class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 disabled:opacity-50 text-white text-xs font-semibold transition flex items-center gap-2 shadow-xs">
-          @if (isStreaming) {
-            <span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full"></span>
-            <span>Génération...</span>
-          } @else {
-            <i class="bi bi-send-fill text-xs"></i>
-            <span>Envoyer</span>
-          }
-        </button>
       </form>
-      <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
-        <span>Appuyez sur <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Entrée</kbd> pour soumettre votre question</span>
-        <span class="font-mono">Streaming HTTP Flux • Reactive WebClient</span>
-      </div>
     </div>
+  </section>
 
-  </div>
-
+  <section aria-labelledby="suggested-questions">
+    <h2 id="suggested-questions" class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
+      <i class="bi bi-lightning-charge-fill text-teal-600" aria-hidden="true"></i> Questions suggérées pour tester les outils MCP
+    </h2>
+    <div class="flex flex-wrap gap-2">
+      @for (suggestion of suggestedQueries; track suggestion) {
+        <button type="button" (click)="selectSuggestion(suggestion)" [disabled]="isStreaming"
+          class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs text-slate-700 hover:border-teal-200 hover:bg-teal-50 disabled:opacity-50">
+          {{ suggestion }}
+        </button>
+      }
+    </div>
+  </section>
 </div>

@@ -1,10 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule, AsyncPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { HttpClient, HttpDownloadProgressEvent, HttpEventType } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
 import { MarkdownComponent } from 'ngx-markdown';
-import { LoadingService } from '../services/loading.service';
 import { getGatewayUrl } from '../config/api.config';
 
 export interface ChatMessage {
@@ -26,24 +24,16 @@ export interface ChatMessage {
 })
 export class BotUiComponent {
   query: string = '';
-  http = inject(HttpClient);
-  public loadingService = inject(LoadingService);
+  private readonly http = inject(HttpClient);
+  @ViewChild('history') private history?: ElementRef<HTMLElement>;
 
-  response$?: Observable<any>;
   isStreaming: boolean = false;
   currentStreamingResponse: string = '';
 
   messages: ChatMessage[] = [
     {
       role: 'assistant',
-      content: `👋 **Bonjour ! Je suis votre Assistant Bancaire Intelligent.**
-      
-Je suis propulsé par **Spring AI (Gemini 3.5 Flash-Lite)** et connecté en temps réel aux microservices via le protocole **Model Context Protocol (MCP)**.
-      
-Vous pouvez me poser des questions comme :
-- 📋 *"Donne moi la liste des comptes bancaires"*
-- 👤 *"Quelles sont les informations du client 1 ?"*
-- 💳 *"Quel est le solde du compte et son type ?"*`,
+      content: "👋 Bonjour ! Comment puis-je vous aider aujourd’hui avec vos comptes et clients ?",
       time: new Date()
     }
   ];
@@ -60,6 +50,14 @@ Vous pouvez me poser des questions comme :
     this.askAgentStream();
   }
 
+  submitOnEnter(event: Event): void {
+    const key = event as KeyboardEvent;
+    if (!key.shiftKey && !key.isComposing) {
+      key.preventDefault();
+      this.askAgentStream();
+    }
+  }
+
   askAgentStream() {
     const userPrompt = this.query.trim();
     if (!userPrompt || this.isStreaming) return;
@@ -74,6 +72,7 @@ Vous pouvez me poser des questions comme :
     this.query = '';
     this.isStreaming = true;
     this.currentStreamingResponse = '';
+    this.scrollToLatest();
 
     const gw = getGatewayUrl();
     this.http
@@ -90,8 +89,9 @@ Vous pouvez me poser des questions comme :
           if (event.type === HttpEventType.DownloadProgress) {
             const text = (event as HttpDownloadProgressEvent).partialText ?? '';
             this.currentStreamingResponse = text;
+            this.scrollToLatest();
           } else if (event.type === HttpEventType.Response) {
-            const fullText = (event as any).body ?? this.currentStreamingResponse;
+            const fullText = event.body ?? this.currentStreamingResponse;
             this.currentStreamingResponse = fullText;
             this.isStreaming = false;
 
@@ -101,6 +101,7 @@ Vous pouvez me poser des questions comme :
               time: new Date()
             });
             this.currentStreamingResponse = '';
+            this.scrollToLatest();
           }
         },
         error: (err) => {
@@ -112,7 +113,17 @@ Vous pouvez me poser des questions comme :
             time: new Date()
           });
           this.currentStreamingResponse = '';
+          this.scrollToLatest();
         }
       });
+  }
+
+  private scrollToLatest(): void {
+    requestAnimationFrame(() => {
+      const history = this.history?.nativeElement;
+      if (history) {
+        history.scrollTop = history.scrollHeight;
+      }
+    });
   }
 }
