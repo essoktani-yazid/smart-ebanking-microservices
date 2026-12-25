@@ -4,10 +4,12 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 simulate_telegram=false
 start_notifications=true
+reuse_infra=false
 for option in "$@"; do
   case "$option" in
     --telegram-demo) simulate_telegram=true ;;
     --without-notifications) start_notifications=false ;;
+    --reuse-infra) reuse_infra=true ;;
     *) printf 'Option inconnue %s\n' "$option" >&2; exit 2 ;;
   esac
 done
@@ -46,7 +48,8 @@ wait_http() {
 
 start_java() {
   local service="$1"
-  java -Xmx384m -jar "$service/target/$service-0.0.1-SNAPSHOT.jar" --server.address=127.0.0.1 \
+  java -Xmx384m -XX:ActiveProcessorCount=4 -jar "$service/target/$service-0.0.1-SNAPSHOT.jar" --server.address=127.0.0.1 \
+    --eureka.instance.ip-address=127.0.0.1 \
     >"$log_dir/$service.log" 2>&1 &
   last_pid=$!
   pids+=("$last_pid")
@@ -56,7 +59,22 @@ for service in "${services[@]}"; do
   mvn -B -q -f "$service/pom.xml" package -DskipTests
 done
 (cd angular-front && npm ci --no-audit --no-fund)
-docker compose up -d
+if ! "$reuse_infra"; then
+  docker compose up -d
+fi
+issuer="${KEYCLOAK_ISSUER:-http://localhost:8181/realms/ebank}"
+keycloak_ready=false
+for ((attempt=0; attempt<60; attempt++)); do
+  if curl -fsS --max-time 2 -o /dev/null "$issuer/.well-known/openid-configuration"; then
+    keycloak_ready=true
+    break
+  fi
+  sleep 1
+done
+if ! "$keycloak_ready"; then
+  printf 'Keycloak ne répond pas sur %s.\n' "$issuer" >&2
+  exit 1
+fi
 
 if "$simulate_telegram"; then
   export TELEGRAM_TOKEN=100000:local-demo
